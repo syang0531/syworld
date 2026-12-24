@@ -7,7 +7,7 @@
 
 **모드 넷이 SY World Core 하나가 됐다.** 팩에 들어 있는 것은 같다 — 던전, 마을, 기계, 마법.
 
-- **SY Dungeon · SY Village · SY Works · SY Magic → SY World Core 2.0.0.** 따로 나오던 모드 넷을
+- **SY Dungeon · SY Village · SY Works · SY Magic → SY World Core.** 따로 나오던 모드 넷을
   한 모드로 합쳤다. 기능은 합치기 전과 같다
 - **1.x 월드는 그대로 이어진다.** 블록·아이템·구조물의 ID가 하나도 바뀌지 않았다.
   그래도 업데이트 전에 `saves`를 백업해 둔다
