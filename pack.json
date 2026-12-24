@@ -5,7 +5,7 @@
   "minecraft_version": "26.2",
   "loader": "neoforge",
   "family": [
-    { "name": "SY World Core", "curseforge_project_id": 1604711, "slug": "syworks", "min_file_id": 9205970 }
+    { "name": "SY World Core", "curseforge_project_id": 1604711, "slug": "syworldcore", "min_file_id": 9205970 }
   ],
   "retired": [
     { "name": "SY Dungeon", "curseforge_project_id": 1703811, "slug": "sydungeon" },

@@ -4,7 +4,7 @@
 
 Minecraft **26.2** / **NeoForge 26.2.0.88** CurseForge 모드팩 — [curseforge.com/minecraft/modpacks/syworld](https://www.curseforge.com/minecraft/modpacks/syworld).
 
-**2.0.0부터 팩 안의 모드는 [SY World Core](https://www.curseforge.com/minecraft/mc-mods/syworks) 하나다**
+**2.0.0부터 팩 안의 모드는 [SY World Core](https://www.curseforge.com/minecraft/mc-mods/syworldcore) 하나다**
 ([저장소](https://github.com/syang0531/syworks)). 따로 나오던 모드 넷이 그 안의 모듈이 됐다.
 
 | 모듈 | 무엇을 하나 | 합치기 전 |

@@ -35,7 +35,7 @@ gh secret set CURSEFORGE_TOKEN --repo syang0531/syworld
 
 > **2.0.0부터 팩 안의 SY 모드는 SY World Core 하나다.** 따로 나오던 SY Dungeon · SY Village · SY Works · SY Magic은
 > 그 안에 들어 있고, 함께 넣으면 게임이 시작하지 않는다. CurseForge에서 SY World Core는 **옛 SY Works 프로젝트**
-> (`1604711`, 주소 `mc-mods/syworks`)에 있다 — 앱에서 SY Works를 2.0.0 이상으로 올리면 그것이 Core다.
+> (`1604711`, 주소 `mc-mods/syworldcore`)에 있다 — 프로필에 있던 SY Works를 2.0.0 이상으로 올리면 그것이 Core다.
 > `publish.py`가 둘 다 검사한다: 옛 모드가 남아 있거나, Core 자리에 옛 SY Works 파일이 있으면 막는다.
 
 > 1.0.0은 오래 플레이하던 `NeoForge 26.2` 프로필에서 내보냈다. 그 프로필이 이제 dev 프로필이다 —
