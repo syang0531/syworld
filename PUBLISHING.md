@@ -30,8 +30,13 @@ gh secret set CURSEFORGE_TOKEN --repo syang0531/syworld
 
 1. CurseForge 앱 → Minecraft → **Create Custom Profile**
 2. 이름 **SY World (dev)**, Minecraft **26.2**, 로더 **NeoForge 26.2.0.88**
-3. SY Dungeon · SY Village · SY Works · SY Magic을 추가 — **CurseForge에서 승인된 파일만** 넣을 수 있다
+3. **SY World Core**를 추가 — **CurseForge에서 승인된 파일만** 넣을 수 있다
    (방금 올린 버전이 아직 심사 중이면 승인된 이전 버전을 넣는다)
+
+> **2.0.0부터 팩 안의 SY 모드는 SY World Core 하나다.** 따로 나오던 SY Dungeon · SY Village · SY Works · SY Magic은
+> 그 안에 들어 있고, 함께 넣으면 게임이 시작하지 않는다. CurseForge에서 SY World Core는 **옛 SY Works 프로젝트**
+> (`1604711`, 주소 `mc-mods/syworldcore`)에 있다 — 프로필에 있던 SY Works를 2.0.0 이상으로 올리면 그것이 Core다.
+> `publish.py`가 둘 다 검사한다: 옛 모드가 남아 있거나, Core 자리에 옛 SY Works 파일이 있으면 막는다.
 
 > 1.0.0은 오래 플레이하던 `NeoForge 26.2` 프로필에서 내보냈다. 그 프로필이 이제 dev 프로필이다 —
 > 앱에서 이름만 **SY World (dev)** 로 바꿨다(2026-09-23). **폴더 이름은 그대로 `Instances\NeoForge 26.2`다** —
@@ -42,9 +47,9 @@ gh secret set CURSEFORGE_TOKEN --repo syang0531/syworld
 ## B. 새 버전 배포
 
 ```text
-1. dev 프로필을 고친다           모드 버전을 올리거나(승인된 파일만), 새 SY 모드를 추가한다
+1. dev 프로필을 고친다           SY World Core 버전을 올린다(승인된 파일만)
                                  테스트 월드로 한 번 켜 본다 — 가족 월드의 사본이면 더 좋다
-2. 새 SY 모드라면 pack.json      "family"에 한 줄 (이름 · 프로젝트 id · slug) — 빠지면 검사가 막는다
+2. 모드를 더하거나 뺀다면        pack.json "family"(들어가야 할 모드) · "retired"(빠져야 할 모드)에 한 줄
 3. 앱에서 내보낸다               dev 프로필 ⋯ → Export Profile. 이름 SY World, 버전 = 새 버전, config 체크 해제 → pack/ 에 저장
 4. CHANGELOG.md                  맨 위에 "## <새 버전>" 구간
 5. 검사                          python tools/publish.py <새 버전> --dry-run
@@ -54,7 +59,7 @@ gh secret set CURSEFORGE_TOKEN --repo syang0531/syworld
 
 태그가 올라가면 [`.github/workflows/release.yml`](.github/workflows/release.yml)이
 
-1. `pack/`에서 manifest 버전이 태그와 같은 zip을 찾아 검사하고 (이름 · Minecraft 버전 · NeoForge · SY 모드 전부 들어 있는지)
+1. `pack/`에서 manifest 버전이 태그와 같은 zip을 찾아 검사하고 (이름 · Minecraft 버전 · NeoForge · SY World Core가 들어 있고 옛 모드 넷은 빠졌는지)
 2. `CHANGELOG.md`의 해당 구간을 변경 내역으로 붙여 CurseForge에 올리고
 3. 같은 zip과 변경 내역으로 GitHub Release를 만든다
 
@@ -108,7 +113,7 @@ dev에서도 테스트 월드는 만들어도 된다. 가족 월드만 거기서
 - **앱으로 만든 형식이어야 한다.** 손으로 만든 zip은 거절된다.
 - **앱이 쓴 manifest를 고치지 않는다.** 모드를 바꾸려면 앱에서 프로필을 고쳐 다시 내보낸다.
   `publish.py`는 읽기만 하고 고치지 않는다.
-- **팩 안의 모든 파일이 CurseForge에 있고 승인된 상태여야 한다.** SY 모드는 전부 CurseForge에 있다.
+- **팩 안의 모든 파일이 CurseForge에 있고 승인된 상태여야 한다.** SY World Core는 CurseForge에 있다.
 - **로더가 맞는 모드만.** 전부 NeoForge다.
 - 서버 팩을 올릴 때는 본 파일의 **Additional File**로 올린다.
 

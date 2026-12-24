@@ -14,7 +14,9 @@ as it is. Standard library only, so it runs the same on a laptop and in GitHub A
 Checks, before anything is sent:
   - exactly one pack/*.zip has manifest.json "version" == <version> and "name" == pack.json name
   - the manifest targets pack.json's Minecraft version and a NeoForge loader
-  - every mod in pack.json's "family" is in the manifest (a new SY mod is added there first)
+  - every mod in pack.json's "family" is in the manifest (a new SY mod is added there first),
+    at a file no older than its "min_file_id" if it has one
+  - no mod in pack.json's "retired" is in the manifest
   - CHANGELOG.md has a "## <version>" section (it becomes the CurseForge changelog)
 """
 import json
@@ -88,10 +90,25 @@ def check_manifest(config, manifest):
     loaders = [l.get('id', '') for l in mc.get('modLoaders', [])]
     if not any(l.startswith(config['loader'] + '-') for l in loaders):
         fail('manifest has no %s loader (found %s)' % (config['loader'], loaders))
-    in_pack = {f.get('projectID') for f in manifest.get('files', [])}
+    files = {f.get('projectID'): f.get('fileID') for f in manifest.get('files', [])}
+    in_pack = set(files)
     missing = [m['name'] for m in config['family'] if m['curseforge_project_id'] not in in_pack]
     if missing:
         fail('these SY mods are not in the pack: ' + ', '.join(missing))
+    # SY World Core lives in the CurseForge project that used to be SY Works, so the project id
+    # alone cannot tell the two apart. The file id can: CurseForge numbers files in upload order.
+    stale = ['%s (file %s, need %s or newer)' % (m['name'], files[m['curseforge_project_id']], m['min_file_id'])
+             for m in config['family']
+             if (files[m['curseforge_project_id']] or 0) < m.get('min_file_id', 0)]
+    if stale:
+        fail('these SY mods are in the pack at a file from before they were what the pack expects: '
+             + ', '.join(stale))
+    # SY World Core contains these and declares them incompatible: with one of them installed
+    # next to it the game refuses to start. A pack that ships both ships a pack that cannot launch.
+    retired = [m['name'] for m in config.get('retired', []) if m['curseforge_project_id'] in in_pack]
+    if retired:
+        fail('these mods are now part of SY World Core and must be removed from the profile: '
+             + ', '.join(retired))
     extra = sorted(in_pack - {m['curseforge_project_id'] for m in config['family']})
     return loaders, len(in_pack), extra
 
